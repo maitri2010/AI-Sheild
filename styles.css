@@ -1,0 +1,530 @@
+/* ==========================================================================
+   SPAM SHIELD COMMERCIAL SAAS STYLE SHEET - TAILWIND COMPATIBLE
+   ========================================================================== */
+
+/* Dark Mode Variables (Default) */
+:root {
+    --bg-darker: #090a0f;
+    --bg-dark: #0f111a;
+    --bg-card: rgba(20, 24, 38, 0.65);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.15);
+    
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --bg-subtle: rgba(255, 255, 255, 0.03);
+    
+    --primary: #4f46e5;
+    --primary-glow: rgba(79, 70, 229, 0.35);
+    --accent: #06b6d4;
+    --accent-glow: rgba(6, 182, 212, 0.3);
+    --success: #10b981;
+    --success-glow: rgba(16, 185, 129, 0.2);
+    --danger: #f43f5e;
+    --danger-glow: rgba(244, 63, 94, 0.25);
+    
+    --input-bg: rgba(0, 0, 0, 0.25);
+    --sidebar-bg: #090a0f;
+    --chat-bot-bg: #1e293b;
+    --chat-user-bg: #312e81;
+    --toast-bg: #0f111a;
+    --progress-track: rgba(255, 255, 255, 0.05);
+}
+
+/* Light Mode Variables override */
+body.light-mode {
+    --bg-darker: #f8fafc;
+    --bg-dark: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --border-color: rgba(15, 23, 42, 0.08);
+    --border-hover: rgba(15, 23, 42, 0.16);
+    
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --bg-subtle: rgba(15, 23, 42, 0.03);
+    
+    --primary: #4f46e5;
+    --primary-glow: rgba(79, 70, 229, 0.15);
+    --accent: #0891b2;
+    --accent-glow: rgba(8, 145, 178, 0.15);
+    --success: #10b981;
+    --success-glow: rgba(16, 185, 129, 0.15);
+    --danger: #f43f5e;
+    --danger-glow: rgba(244, 63, 94, 0.15);
+    
+    --input-bg: #ffffff;
+    --sidebar-bg: #f1f5f9;
+    --chat-bot-bg: #e2e8f0;
+    --chat-user-bg: #dbeafe;
+    --toast-bg: #ffffff;
+    --progress-track: rgba(15, 23, 42, 0.06);
+}
+
+/* Global Styles */
+body {
+    background-color: var(--bg-darker) !important;
+    color: var(--text-main) !important;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Sync tailwind elements with CSS Variables in light mode */
+body.light-mode .text-white { color: #0f172a !important; }
+body.light-mode .text-slate-100 { color: #1e293b !important; }
+body.light-mode .text-slate-200 { color: #334155 !important; }
+body.light-mode .text-slate-300 { color: #475569 !important; }
+body.light-mode .text-slate-400 { color: #64748b !important; }
+body.light-mode .text-brand-muted { color: #64748b !important; }
+body.light-mode .bg-brand-darker { background-color: var(--sidebar-bg) !important; }
+body.light-mode .bg-brand-dark\/70 { background-color: rgba(255, 255, 255, 0.7) !important; }
+body.light-mode .bg-brand-card { background-color: var(--bg-card) !important; }
+body.light-mode .border-slate-800 { border-color: var(--border-color) !important; }
+body.light-mode .border-slate-800\/60 { border-color: var(--border-color) !important; }
+body.light-mode .border-slate-800\/50 { border-color: var(--border-color) !important; }
+body.light-mode .bg-slate-950\/30 { background-color: var(--bg-subtle) !important; }
+body.light-mode .bg-slate-950\/40 { background-color: var(--bg-subtle) !important; }
+body.light-mode .bg-slate-950\/20 { background-color: var(--bg-subtle) !important; }
+body.light-mode .bg-slate-950\/10 { background-color: var(--bg-subtle) !important; }
+body.light-mode .bg-slate-900 { background-color: var(--sidebar-bg) !important; }
+body.light-mode .bg-slate-900\/60 { background-color: var(--bg-subtle) !important; }
+body.light-mode .bg-slate-950 { background-color: var(--bg-dark) !important; }
+
+/* Custom Font classes */
+.font-sans { font-family: 'Inter', sans-serif !important; }
+.font-outfit { font-family: 'Outfit', sans-serif !important; }
+
+/* Dynamic Floating Animation */
+.floating-illustration {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* Glassmorphic Components */
+.stat-card-glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+
+.stat-card-glass:hover {
+    border-color: var(--border-hover) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card-workspace {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-workspace:hover {
+    border-color: var(--border-hover) !important;
+}
+
+/* Drag & Drop Hover States */
+.drag-drop-zone.dragover {
+    border-color: var(--primary) !important;
+    background-color: rgba(79, 70, 229, 0.06) !important;
+}
+
+.upload-icon {
+    transition: transform 0.2s ease;
+}
+
+.drag-drop-zone.dragover .upload-icon {
+    transform: translateY(-4px);
+    color: var(--accent) !important;
+}
+
+/* Sidebar History Panel Transitions */
+@media (max-width: 1023.98px) {
+    .sidebar-history {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .sidebar-history.show {
+        transform: translateX(0);
+    }
+}
+
+.history-item {
+    background-color: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.65rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.history-item:hover {
+    border-color: var(--border-hover);
+    background-color: rgba(255, 255, 255, 0.03);
+    transform: translateX(2px);
+}
+
+body.light-mode .history-item:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.history-item.spam { border-left: 3px solid var(--danger); }
+.history-item.ham { border-left: 3px solid var(--success); }
+
+.btn-delete-history {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.history-item:hover .btn-delete-history {
+    opacity: 1;
+}
+
+.history-item .btn-delete-history:hover {
+    color: var(--danger);
+}
+
+/* ==========================================================================
+   AI ASSISTANT CHAT PANEL
+   ========================================================================== */
+
+.chat-bubble-area {
+    scroll-behavior: smooth;
+}
+
+.chat-bubble {
+    margin-bottom: 0.75rem;
+    animation: bubble-fade 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes bubble-fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-bubble .bubble-content {
+    max-width: 100%;
+}
+
+.bot-bubble .bubble-content {
+    background-color: var(--chat-bot-bg) !important;
+    color: var(--text-main) !important;
+}
+
+.user-bubble {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.user-bubble .bubble-content {
+    background-color: var(--chat-user-bg) !important;
+    color: var(--text-main) !important;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 0;
+}
+
+/* Assistant typing dots animation */
+.chat-typing-loader {
+    align-self: flex-start;
+    background-color: var(--chat-bot-bg);
+    border-radius: 1rem;
+    border-top-left-radius: 0;
+    padding: 0.75rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.dot-typing {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--text-muted);
+    animation: typing-bounce 1s infinite alternate;
+}
+
+.dot-typing:nth-child(2) { animation-delay: 0.2s; }
+.dot-typing:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing-bounce {
+    to { transform: translateY(-4px); opacity: 0.3; }
+}
+
+/* ==========================================================================
+   VERDICT SUMMARY BANNERS
+   ========================================================================== */
+
+.verdict-banner-saas.spam {
+    border-color: rgba(244, 63, 94, 0.25);
+    border-left: 4px solid var(--danger);
+    background: linear-gradient(to right, rgba(244, 63, 94, 0.08), transparent);
+    color: #ffe4e6;
+}
+
+body.light-mode .verdict-banner-saas.spam {
+    color: #9f1239;
+    background: linear-gradient(to right, rgba(244, 63, 94, 0.05), transparent);
+}
+
+.verdict-banner-saas.ham {
+    border-color: rgba(16, 185, 129, 0.25);
+    border-left: 4px solid var(--success);
+    background: linear-gradient(to right, rgba(16, 185, 129, 0.08), transparent);
+    color: #ecfdf5;
+}
+
+body.light-mode .verdict-banner-saas.ham {
+    color: #065f46;
+    background: linear-gradient(to right, rgba(16, 185, 129, 0.05), transparent);
+}
+
+/* Circular progress ring */
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring-bar {
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Highlight tags for keywords */
+.highlight-spam {
+    background-color: rgba(244, 63, 94, 0.16);
+    border-bottom: 2px solid var(--danger);
+    padding: 0.05rem 0.2rem;
+    border-radius: 3px;
+    cursor: help;
+    transition: background-color 0.2s ease;
+    font-weight: 500;
+}
+
+.highlight-spam:hover {
+    background-color: rgba(244, 63, 94, 0.28);
+}
+
+.highlight-ham {
+    background-color: rgba(16, 185, 129, 0.12);
+    border-bottom: 2px solid var(--success);
+    padding: 0.05rem 0.2rem;
+    border-radius: 3px;
+    cursor: help;
+    transition: background-color 0.2s ease;
+    font-weight: 500;
+}
+
+.highlight-ham:hover {
+    background-color: rgba(16, 185, 129, 0.24);
+}
+
+.keyword-badge-tag {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+body.light-mode .keyword-badge-tag {
+    background: #ffffff;
+}
+
+.keyword-badge-tag.spam-tag { border-left: 3px solid var(--danger); }
+.keyword-badge-tag.ham-tag { border-left: 3px solid var(--success); }
+
+/* Reasons list */
+.reasons-list {
+    list-style: none;
+}
+
+.reasons-list li {
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.reasons-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+/* ==========================================================================
+   WORKSPACE UTILITIES
+   ========================================================================== */
+
+/* Workspace Tab selections */
+.workspace-tabs {
+    border: 1px solid var(--border-color);
+}
+
+.workspace-tabs .tab-btn {
+    color: var(--text-muted);
+}
+
+.workspace-tabs .tab-btn:hover {
+    color: var(--text-main);
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+body.light-mode .workspace-tabs .tab-btn:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+.workspace-tabs .tab-btn.active {
+    color: #ffffff !important;
+    background-color: var(--primary) !important;
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+/* Awaiting states border dashed */
+.border-dashed {
+    border-style: dashed !important;
+}
+
+.awaiting-icon-ring {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 2px dashed var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Custom mini buttons */
+.dropdown-menu {
+    background-color: var(--bg-dark) !important;
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-subtle) !important;
+}
+
+/* Hide report details in normal view if needed */
+.pdf-only {
+    display: none;
+}
+
+/* General Layout Utilities */
+.hidden { display: none !important; }
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ==========================================================================
+   FLOATING AI ASSISTANT CHAT WINDOW
+   ========================================================================== */
+
+#chatbot-window {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, width 0.3s ease, height 0.3s ease;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 120px);
+}
+
+#chatbot-window.active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+}
+
+/* Minimize/Maximize states */
+#chatbot-window.minimized {
+    height: 57px !important;
+    overflow: hidden;
+}
+
+#chatbot-window.maximized {
+    width: 620px !important;
+    height: 720px !important;
+}
+
+#chatbot-window.minimized #chatbot-thread,
+#chatbot-window.minimized #chatbot-suggestions,
+#chatbot-window.minimized .chat-footer {
+    display: none !important;
+}
+
+/* Scrollbar hiding utilities */
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Chat thread */
+#chatbot-thread {
+    scroll-behavior: smooth;
+}
+
+/* Educational Card layout within chat bubbles */
+.edu-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.85rem;
+    margin-top: 0.5rem;
+    transition: transform 0.2s ease;
+}
+
+body.light-mode .edu-card {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.edu-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-hover);
+}
+
+/* Voice active pulse indicator */
+.mic-active {
+    background-color: var(--danger) !important;
+    color: #ffffff !important;
+    animation: mic-pulse 1.2s infinite alternate;
+}
+
+@keyframes mic-pulse {
+    to { box-shadow: 0 0 12px var(--danger); transform: scale(1.05); }
+}
+
+/* Suggestion Chips */
+.suggestion-chip {
+    transition: all 0.2s ease;
+}
+.suggestion-chip:hover {
+    background-color: var(--primary) !important;
+    color: #ffffff !important;
+    border-color: var(--primary) !important;
+}
